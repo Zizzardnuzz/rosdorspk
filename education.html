@@ -43,10 +43,6 @@
 .edu2-catalog { padding: 32px 0 64px; scroll-margin-top: 88px; }
 .edu2-catalog__layout { display: grid; grid-template-columns: 248px minmax(0,1fr); align-items: start; gap: 32px; }
 .edu2-filters { position: sticky; top: 96px; z-index: 20; display: flex; min-width: 0; flex-direction: column; gap: 24px; padding-right: 24px; border-right: 1px solid var(--edu2-line); }
-.edu2-filters__heading { display: flex; min-height: 24px; align-items: center; justify-content: space-between; gap: 8px; }
-.edu2-filters__heading h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.015em; }
-.edu2-filters__reset { min-height: 32px; margin-block: -4px; padding: 4px 0 4px 4px; border: 0; color: var(--edu2-blue); background: transparent; font-size: 12px !important; }
-.edu2-filters__reset:hover { text-decoration: underline; text-underline-offset: 3px; }
 .edu2-filters__help { margin-top: 4px; padding: 18px; border: 1px solid var(--site-dark-line, #e1eaf8); border-radius: 12px; background: var(--site-dark-tint, #edf3fc); }
 .edu2-filters__help p { margin: 12px 0 6px; font-size: 14px; font-weight: 600; }
 .edu2-filters__help > span:last-of-type { display: block; color: var(--site-dark-muted, #596b82); font-size: 12px; line-height: 1.65; }
@@ -63,11 +59,11 @@
 .edu2-search input { width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0 !important; color: var(--edu2-ink); background: transparent; font-size: 14px; }
 .edu2-search input::placeholder { color: var(--site-dark-muted, #758297); opacity: 1; }
 .edu2-search input::-webkit-search-cancel-button { display: none; }
-.edu2-search__clear, .edu2-direction-picker__clear { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; padding: 0; border: 0; border-radius: 7px; color: var(--site-dark-muted, #637086); background: transparent; }
-.edu2-search__clear:hover, .edu2-direction-picker__clear:hover { background: var(--site-dark-raised, #f0f4f9); }
-.edu2-search__clear-icon, .edu2-direction-picker__clear-icon { position: relative; display: block; width: 12px; height: 12px; pointer-events: none; }
-.edu2-search__clear-icon::before, .edu2-search__clear-icon::after, .edu2-direction-picker__clear-icon::before, .edu2-direction-picker__clear-icon::after { position: absolute; top: 5px; left: 0; width: 12px; height: 1.5px; border-radius: 2px; background: currentColor; content: ""; transform: rotate(45deg); }
-.edu2-search__clear-icon::after, .edu2-direction-picker__clear-icon::after { transform: rotate(-45deg); }
+.edu2-search__clear { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; padding: 0; border: 0; border-radius: 7px; color: var(--site-dark-muted, #637086); background: transparent; }
+.edu2-search__clear:hover { background: var(--site-dark-raised, #f0f4f9); }
+.edu2-search__clear-icon { position: relative; display: block; width: 12px; height: 12px; pointer-events: none; }
+.edu2-search__clear-icon::before, .edu2-search__clear-icon::after { position: absolute; top: 5px; left: 0; width: 12px; height: 1.5px; border-radius: 2px; background: currentColor; content: ""; transform: rotate(45deg); }
+.edu2-search__clear-icon::after { transform: rotate(-45deg); }
 .edu2-status-filter { display: flex; max-width: 100%; flex-direction: column; gap: 4px; }
 .edu2-status-filter button { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--site-dark-muted, #637086); font-size: 13px; font-weight: 500; white-space: nowrap; transition: background-color .16s ease,color .16s ease; }
 .edu2-status-filter button:hover { color: var(--edu2-ink); background: var(--site-dark-raised, #edf1f7); }
@@ -79,12 +75,10 @@
 .edu2-direction-picker__toggle, .edu2-direction-native { position: relative; display: flex; width: 100%; min-width: 0; min-height: 48px; align-items: center; padding: 10px 44px 10px 14px; border: 1px solid var(--site-dark-line, #d7dfea); border-radius: 9px; color: var(--edu2-ink); background: var(--site-dark-surface, #fff); font-size: 14px; text-align: left; }
 .edu2-direction-native.is-enhanced { display: none !important; }
 .edu2-direction-picker__toggle > span:first-child { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
-.edu2-direction-picker.has-value .edu2-direction-picker__toggle { padding-right: 88px; }
 .edu2-direction-picker__toggle:hover { border-color: var(--site-dark-line-strong, #adbed4); }
 .edu2-direction-picker.is-open .edu2-direction-picker__toggle { border-color: var(--site-dark-action, var(--edu2-blue)); }
 .edu2-direction-picker__chevron { position: absolute; top: 18px; right: 18px; width: 8px; height: 8px; border-right: 1.5px solid var(--site-dark-line-strong, #637086); border-bottom: 1.5px solid var(--site-dark-line-strong, #637086); transform: rotate(45deg); transition: transform .16s ease; }
 .edu2-direction-picker.is-open .edu2-direction-picker__chevron { top: 21px; transform: rotate(225deg); }
-.edu2-direction-picker__clear { position: absolute; z-index: 2; top: 4px; right: 40px; }
 .edu2-direction-picker__menu { position: absolute; z-index: 60; top: calc(100% + 7px); left: 0; width: 360px; max-width: calc(100vw - 48px); max-height: min(360px,52dvh); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--edu2-line); border-radius: 10px; background: var(--site-dark-surface, #fff); box-shadow: 0 12px 32px rgb(20 36 61 / 12%); scrollbar-width: thin; }
 .edu2-direction-picker__option { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: space-between; gap: 14px; padding: 10px; border: 0; border-radius: 6px; color: var(--site-dark-text, #47586d); background: transparent; font-size: 13px; line-height: 1.5; text-align: left; }
 .edu2-direction-picker__option:hover, .edu2-direction-picker__option:focus-visible { background: var(--site-dark-raised, #f3f6fb); }
@@ -188,7 +182,6 @@
 @media(max-width:1000px) {
   .edu2-catalog__layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
   .edu2-filters { position: relative; top: auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 16px 24px; padding: 20px; border: 1px solid var(--edu2-line); border-radius: 14px; background: var(--site-dark-surface, #fff); }
-  .edu2-filters__heading { grid-column: 1 / -1; }
   .edu2-filters__help { display: none; }
   .edu2-status-filter { flex-direction: row; gap: 4px; }
   .edu2-status-filter button { flex: 1 1 auto; justify-content: center; gap: 8px; padding-inline: 10px; }
@@ -271,7 +264,6 @@
 .edu2--catalog .edu2-filters { grid-area:filters; padding:20px; gap:20px; border:1px solid var(--site-dark-line, #e1e7ef); border-radius:12px; background:var(--site-dark-surface, white); }
 .edu2--catalog .edu2-results { grid-area:results; min-width:0; }
 .edu2-filters__options { display:flex; flex-direction:column; gap:24px; min-width:0; }
-.edu2-filters__toggle { display:none; }
 .edu2--catalog .edu2-filters__help { margin:0; padding:16px 0 0; border:0; border-top:1px solid var(--edu2-line); border-radius:0; background:transparent; }
 .edu2--catalog .edu2-filters__help p { margin:0; font-size:14px; font-weight:500; }
 .edu2--catalog .edu2-filters__help a { margin-top:2px; font-size:14px; }
@@ -333,11 +325,6 @@
 
 @media(max-width:760px) {
  .edu2--catalog .edu2-filters { gap:0; padding:4px 16px; }
- .edu2-filters__heading h2 { display:none; }
- .edu2-filters__heading { min-height:44px; }
- .edu2-filters__toggle { display:flex; flex:1; min-width:0; align-items:center; justify-content:space-between; gap:12px; min-height:44px; padding:8px 0; border:0; color:var(--edu2-ink); background:transparent; font-size:14px; font-weight:600; text-align:left; }
- .edu2-filters__toggle span { width:8px; height:8px; flex:0 0 8px; margin:-4px 3px 0 0; border-right:1.5px solid var(--site-dark-line-strong, #637086); border-bottom:1.5px solid var(--site-dark-line-strong, #637086); transform:rotate(45deg); transition:transform .16s ease; }
- .edu2-filters__toggle[aria-expanded="true"] span { margin-top:4px; transform:rotate(225deg); }
  .edu2-filters__options { grid-template-columns:minmax(0,1fr); gap:16px; padding:12px 0; }
  .edu2--catalog .edu2-catalog__layout { gap:14px; }
  .edu2--catalog .edu2-modal__details { font-size:15px; }
@@ -359,8 +346,6 @@
  .edu2--catalog .edu2-search { height:48px; gap:10px; }
  .edu2--catalog .edu2-search__clear { width:44px; height:44px; flex-basis:44px; }
  .edu2--catalog .edu2-filters { padding:0 14px; }
- .edu2--catalog .edu2-filters__heading { gap:12px; }
- .edu2--catalog .edu2-filters__reset { min-height:44px; margin-block:0; }
  .edu2--catalog .edu2-filters__options { gap:12px; padding:8px 0 12px; }
  .edu2--catalog .edu2-filter-group__label { margin-bottom:6px; }
  .edu2--catalog .edu2-filter-group--status > .edu2-filter-group__label { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
@@ -520,6 +505,248 @@
     text-decoration: none;
   }
 }
+
+/* Shared catalog styles. Keep this block identical on education, webinars and regulations pages. */
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) {
+  --catalog-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --catalog-text: var(--site-dark-text, #52647c);
+  --catalog-line: var(--site-dark-line, #d7e0eb);
+  --catalog-paper: var(--site-dark-surface, #fff);
+  --catalog-blue: var(--site-dark-link, #0a58ca);
+  --catalog-search-muted: var(--site-dark-muted, #61748d);
+  padding-top: 24px;
+}
+#edu2-programs > .edu2-container, .wbn-page #webinars-catalog-start, #kb-catalog > .kb-container {
+  width: min(1120px, calc(100% - 32px)); margin-inline: auto;
+}
+
+/* Actual controls share these rules, including the placeholder and selected counts. */
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs {
+  display: flex; align-items: stretch; justify-content: flex-start; flex-flow: row wrap;
+  gap: 4px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button {
+  display: inline-flex; flex: 0 1 auto; flex-direction: row; align-items: center; justify-content: center;
+  gap: 6px; width: auto; min-width: 0; height: auto; min-height: 44px; margin: 0; padding: 8px;
+  border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--catalog-text);
+  box-shadow: none; font: 400 12px/18px var(--catalog-font); letter-spacing: normal; white-space: nowrap;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button:hover {
+  background: var(--site-dark-raised, #edf2f9);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button[aria-pressed="true"] {
+  border-color: var(--site-dark-line, #d8e4f7); background: var(--site-dark-tint, #eaf1fd);
+  color: var(--catalog-blue); box-shadow: none; font-weight: 600;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs button > :is(strong, [id^="catalog-count-"]) {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 24px; height: 20px;
+  padding: 0 6px; border-radius: 5px; color: var(--catalog-text); background: var(--site-dark-hover, #e8edf4);
+  font: 600 12px/18px var(--catalog-font); font-variant-numeric: tabular-nums;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs button[aria-pressed="true"] > :is(strong, [id^="catalog-count-"]) {
+  color: var(--catalog-blue); background: var(--site-dark-tint-strong, #dce8fc);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search {
+  display: flex; align-items: center; width: 100%; min-width: 0; height: 48px; min-height: 48px; gap: 12px;
+  margin: 0; padding: 0 15px; border: 1px solid var(--catalog-line); border-radius: 11px;
+  background: var(--catalog-paper); color: var(--catalog-search-muted); box-shadow: none;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search:focus-within {
+  border-color: var(--site-dark-focus, #7da5df); box-shadow: 0 0 0 3px var(--site-dark-tint, #e4edfc);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search > svg {
+  display: block; width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search > input {
+  appearance: none; flex: 1; width: 100%; min-width: 0; height: 46px; min-height: 0;
+  padding: 0; margin: 0; border: 0; background: transparent; color: var(--site-dark-ink, #17263d);
+  font: 400 16px/24px var(--catalog-font); letter-spacing: normal;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search > input::placeholder {
+  color: var(--catalog-search-muted); font: inherit; letter-spacing: inherit; opacity: 1;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-filter-button, .catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger) {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0;
+  height: auto; min-height: 44px; margin: 0; padding: 8px 12px; border: 1px solid var(--catalog-line);
+  border-radius: 9px; background: var(--catalog-paper); color: var(--catalog-text);
+  font: 400 13px/20px var(--catalog-font); letter-spacing: normal; text-align: left;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-filter-button[aria-expanded="true"] {
+  border-color: var(--site-dark-line-strong, #8aaddd); background: var(--site-dark-tint, #edf3fd);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-filter-button > svg {
+  order: -1; display: block; flex: 0 0 18px; width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 1.7;
+}
+:is(#webinars-catalog-start, #kb-catalog) .catalog-sort-button {
+  justify-content: flex-end; border-color: transparent; background: transparent; padding-inline: 0 6px;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger):not(.catalog-sort-button) {
+  justify-content: space-between;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger)[aria-expanded="true"]:not(.catalog-sort-button) {
+  background: var(--site-dark-surface-soft, #f5f8ff); border-color: var(--site-dark-line-strong, #8aaddd);
+  box-shadow: none;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger) > span:first-child {
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger)::after {
+  box-sizing: border-box; content: ""; flex: none; width: 6px; height: 6px; margin: -3px 2px 0 0;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger)[aria-expanded="true"]::after {
+  transform: rotate(225deg); margin-top: 3px;
+}
+:is(#webinars-catalog-start, #kb-catalog) :is(.wbn-picker-trigger > svg, .kb-picker__chevron),
+#edu2-programs .edu2-direction-picker__chevron { display: none; }
+
+/* Use the same listbox styling for direction, year, materials and sorting. */
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__menu, .wbn-picker-menu, .kb-picker__menu) {
+  top: calc(100% + 7px); max-height: min(340px, 60dvh); padding: 5px;
+  border: 1px solid var(--catalog-line); border-radius: 12px; background: var(--catalog-paper);
+  box-shadow: 0 12px 36px #203c5b1c, 0 2px 6px #203c5b08; overscroll-behavior: contain; scrollbar-width: thin;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option) {
+  display: grid; grid-template-columns: minmax(0,1fr) 14px; align-items: center; gap: 8px;
+  width: 100%; min-height: 44px; margin: 0; padding: 9px 11px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--catalog-text);
+  font: 400 13px/1.5 var(--catalog-font); letter-spacing: normal; text-align: left; cursor: pointer;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option) > span:first-child {
+  display: block; grid-column: 1; min-width: 0; overflow-wrap: anywhere;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option-count, .wbn-picker-count, .kb-picker__option-count) {
+  color: var(--catalog-search-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+:is(.edu2-direction-picker__option-count, .kb-picker__option-count)::before { content: "\00a0("; }
+:is(.edu2-direction-picker__option-count, .kb-picker__option-count)::after { content: ")"; }
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option)::after {
+  position: static; content: ""; grid-column: 2; width: 14px; height: 14px;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option)[aria-selected="true"] {
+  color: var(--catalog-blue); background: var(--site-dark-tint, #edf3fd); font-weight: 600;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option)[aria-selected="true"]::after {
+  background: currentColor; clip-path: polygon(14% 45%,37% 67%,85% 18%,96% 29%,37% 88%,3% 56%);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option):not([aria-selected="true"]):hover {
+  background: var(--site-dark-raised, #f0f4fa);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option):focus-visible {
+  outline: 0; box-shadow: inset 0 0 0 1px var(--site-dark-focus, #7da5df);
+}
+
+/* Map the existing form controls into the same three rows. */
+#edu2-programs .edu2-catalog__layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "filters" "results"; gap: 0; }
+#edu2-programs .edu2-filters, #kb-catalog .kb-filter-panel { position: relative; top: auto; border: 0; border-radius: 0; background: transparent; padding: 0; box-shadow: none; }
+#edu2-programs .edu2-filters__options { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; padding: 0; }
+#edu2-programs .edu2-filter-group--search { grid-area: auto; margin: 16px 0 10px; }
+#edu2-programs .edu2-filter-group__label, #kb-catalog .kb-picker > .kb-filter-label {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+#webinars-catalog-start .catalog-tabs { margin-bottom: 16px; }
+#webinars-catalog-start .archive-controls, #kb-catalog .kb-filter-panel {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 8px;
+}
+#webinars-catalog-start .archive-controls { margin-top: 10px; }
+#webinars-catalog-start .wbn-mobile-filters, #kb-catalog .kb-mobile-filters { grid-column: 1; }
+#webinars-catalog-start .wbn-sort-label, #kb-catalog .kb-picker--sort { grid-column: 2; min-width: 0; width: 100%; margin: 0; }
+#webinars-catalog-start .wbn-sort-label { grid-row: 1; }
+#webinars-catalog-start .wbn-filter-fields { display: none; }
+#webinars-catalog-start .archive-controls.is-filters-open > .wbn-filter-fields {
+  display: grid; grid-column: 1/-1; grid-row: 2; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding-top: 0;
+}
+#webinars-catalog-start .wbn-topic-picker { grid-column: 1/-1; }
+#webinars-catalog-start .wbn-topic-picker .wbn-picker-menu { width: 100%; }
+#kb-catalog .kb-filter-heading { display: none; }
+#kb-catalog .catalog-tabs { grid-column: 1/-1; margin-bottom: 6px; }
+#kb-catalog .catalog-search, #kb-catalog .kb-extra-filters { grid-column: 1/-1; min-width: 0; }
+#kb-catalog .kb-mobile-filters[aria-expanded="false"] ~ .kb-extra-filters { display: none; }
+#kb-catalog .kb-catalog-layout { grid-template-columns: minmax(0,1fr); gap: 0; }
+#kb-catalog .kb-mobile-filters span:not([hidden]) {
+  min-width: 20px; padding: 0 5px; border-radius: 5px; background: var(--site-dark-tint-strong,#e4edfc);
+  color: var(--catalog-blue); font-size: 12px; font-weight: 600;
+}
+
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-results:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 40px; margin: 0; padding: 0;
+}
+#kb-catalog .catalog-results > div { min-width: 0; }
+#edu2-programs .edu2-results:not([aria-busy]) .catalog-results h2,
+#kb-catalog .catalog-results h2 {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-results-count {
+  margin: 0; color: var(--site-dark-muted, #546981); font: 400 12px/18px var(--catalog-font);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-results-reset:not([hidden]) {
+  display: inline-flex; align-items: center; flex: none; min-height: 44px; padding: 4px 0 4px 8px;
+  border: 0; border-radius: 5px; background: transparent; color: var(--catalog-blue);
+  font: 500 12px/18px var(--catalog-font); cursor: pointer;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-results-reset:hover {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+#edu2-programs [data-edu2-reset-mode="direction"] { display: none; }
+
+@media (max-width: 760px) {
+  #edu2-programs .edu2-status-filter__full, #kb-type-filter .kb-label--full { display: none; }
+  #edu2-programs .edu2-status-filter__compact, #kb-type-filter .kb-label--compact { display: inline; }
+}
+@media (min-width: 761px) {
+  :is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button {
+    padding-inline: 12px; font-size: 13px;
+  }
+  #edu2-programs .edu2-direction-picker__menu { width: 100%; max-width: none; }
+  #webinars-catalog-start .wbn-mobile-filters, #kb-catalog .kb-mobile-filters { display: none; }
+  #webinars-catalog-start .wbn-sort-label, #kb-catalog .kb-picker--sort { width: 168px; justify-self: end; }
+  #webinars-catalog-start .archive-controls {
+    grid-template-columns: minmax(0,380px) repeat(2,minmax(0,190px)) minmax(168px,1fr);
+  }
+  #webinars-catalog-start .archive-controls > .wbn-filter-fields,
+  #webinars-catalog-start .archive-controls.is-filters-open > .wbn-filter-fields {
+    display: contents;
+  }
+  #webinars-catalog-start .wbn-topic-picker { grid-column: 1; }
+  #webinars-catalog-start .wbn-sort-label { grid-column: 4; }
+  #kb-catalog .kb-filter-panel { grid-template-columns: minmax(0,190px) minmax(0,1fr); }
+  #kb-catalog .kb-mobile-filters[aria-expanded="false"] ~ .kb-extra-filters { display: block; }
+  #kb-catalog .kb-extra-filters { grid-column: 1; grid-row: 3; }
+  #kb-catalog .kb-picker--sort { grid-row: 3; }
+}
+@media (min-width: 1001px) {
+  #edu2-programs .edu2-filters__options { grid-template-columns: fit-content(65%) minmax(0,1fr); }
+  #edu2-programs :is(.edu2-filter-group--status,.edu2-filter-group--search) { grid-column: 1/-1; }
+  #edu2-programs .edu2-filters__help {
+    display: flex; align-items: center; justify-self: end; gap: 8px;
+    margin: 0; padding: 0; border: 0;
+  }
+  #edu2-programs .edu2-filters__help p { color: var(--catalog-search-muted); font-size: 13px; }
+  #edu2-programs .edu2-filters__help a { margin: 0; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  :is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button {
+    flex: 1 1 0; flex-direction: column; min-height: 50px; padding: 4px 2px; gap: 2px;
+  }
+}
+/* End shared catalog styles. */
+.edu2-direction-picker__sizer { display: none; }
+@media (min-width: 761px) {
+  #edu2-programs .edu2-filter-group--direction { width: max-content; min-width: min(200px,100%); max-width: 100%; }
+  #edu2-programs .edu2-direction-picker:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr); }
+  #edu2-programs .edu2-direction-picker > :is(.catalog-picker-trigger, .edu2-direction-picker__sizer) { grid-area: 1 / 1; }
+  #edu2-programs .edu2-direction-picker__sizer {
+    display: grid; grid-template-columns: minmax(0,1fr); visibility: hidden; pointer-events: none;
+    padding-inline: 12px 30px; font: 400 13px/20px var(--catalog-font); white-space: nowrap;
+  }
+  #edu2-programs .edu2-direction-picker__sizer > span { grid-area: 1 / 1; }
+  #edu2-programs .catalog-picker-trigger > span:first-child { white-space: normal; overflow: visible; }
+}
 </style>
 
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 256x256" href="assets/brand/favicon-v4.ico">
@@ -527,6 +754,7 @@
 </head>
 <body>
 
+<a class="site-skip-link" href="#education-main">Перейти к основному содержанию</a>
 <header class="edu2-chrome edu2-chrome-header">
     <div class="edu2-chrome-container edu2-chrome-header__inner">
       <a class="edu2-chrome-brand" href="index.html" aria-label="РОСДОРСПК — главная">
@@ -577,7 +805,7 @@
 
 <div class="edu2 edu2--catalog" id="edu2-site" data-edu2-program-source="api-loading" aria-busy="true">
 
-  <main data-site-back-top>
+  <main id="education-main" tabindex="-1" data-site-back-top>
     <section class="edu2-hero panorama panorama--education" id="top" aria-labelledby="edu2-title">
       <div class="edu2-container edu2-hero__grid panorama__layout">
         <div class="edu2-hero__content panorama__content">
@@ -593,29 +821,14 @@
       <div class="panorama__visual" aria-hidden="true"></div>
     </section>
 
-    <section class="edu2-catalog" id="edu2-programs">
+    <section class="edu2-catalog" id="edu2-programs" aria-label="Каталог программ" tabindex="-1">
       <div class="edu2-container">
         <div class="edu2-catalog__layout">
-          <div class="edu2-filter-group edu2-filter-group--search">
-            <label class="edu2-visually-hidden" for="edu2-search-input">Найти программу</label>
-            <div class="edu2-search">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
-              <input id="edu2-search-input" type="search" placeholder="Найти программу или тему" autocomplete="off" spellcheck="false" enterkeyhint="search">
-              <button class="edu2-search__clear" type="button" data-edu2-search-clear aria-label="Очистить поиск" hidden>
-                <span class="edu2-search__clear-icon" aria-hidden="true"></span>
-              </button>
-            </div>
-          </div>
           <aside class="edu2-filters" aria-label="Фильтры каталога">
-            <div class="edu2-filters__heading">
-              <h2>Подбор программы</h2>
-              <button class="edu2-filters__toggle" type="button" aria-expanded="true" aria-controls="edu2-filter-options" data-edu2-toggle-filters>Фильтры <span aria-hidden="true"></span></button>
-              <button class="edu2-filters__reset" type="button" data-edu2-reset-filters hidden>Сбросить</button>
-            </div>
-            <div class="edu2-filters__options" id="edu2-filter-options">
+            <div class="edu2-filters__options">
             <div class="edu2-filter-group edu2-filter-group--status">
               <span class="edu2-filter-group__label" id="edu2-status-label">Статус программы</span>
-              <div class="edu2-status-filter" role="group" aria-labelledby="edu2-status-label">
+              <div class="edu2-status-filter catalog-tabs" role="group" aria-labelledby="edu2-status-label">
                 <button class="is-active" type="button" data-edu2-status="active" aria-pressed="true">
                   <span class="edu2-status-filter__full">Действующие</span><span class="edu2-status-filter__compact">Действуют</span><strong data-edu2-count="active">…</strong>
                 </button>
@@ -628,12 +841,24 @@
               </div>
             </div>
 
+            <div class="edu2-filter-group edu2-filter-group--search">
+              <label class="edu2-visually-hidden" for="edu2-search-input">Найти программу</label>
+              <div class="edu2-search catalog-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
+                <input id="edu2-search-input" type="search" placeholder="Найти программу или тему" autocomplete="off" spellcheck="false" enterkeyhint="search">
+                <button class="edu2-search__clear" type="button" data-edu2-search-clear aria-label="Очистить поиск" hidden>
+                  <span class="edu2-search__clear-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
             <div class="edu2-filter-group edu2-filter-group--direction">
               <label class="edu2-filter-group__label" id="edu2-direction-label" for="edu2-direction-select">Направление</label>
               <div class="edu2-direction-picker" data-edu2-direction-picker hidden>
+                <span class="edu2-direction-picker__sizer" aria-hidden="true"></span>
                 <button
                   id="edu2-direction-trigger"
-                  class="edu2-direction-picker__toggle"
+                  class="edu2-direction-picker__toggle catalog-picker-trigger"
                   type="button"
                   data-edu2-direction-toggle
                   aria-haspopup="listbox"
@@ -642,9 +867,6 @@
                   aria-labelledby="edu2-direction-label edu2-direction-value">
                   <span id="edu2-direction-value" data-edu2-direction-value>Все направления</span>
                   <span class="edu2-direction-picker__chevron" aria-hidden="true"></span>
-                </button>
-                <button class="edu2-direction-picker__clear" type="button" data-edu2-clear-direction aria-label="Сбросить выбранное направление" hidden>
-                  <span class="edu2-direction-picker__clear-icon" aria-hidden="true"></span>
                 </button>
                 <div
                   class="edu2-direction-picker__menu"
@@ -667,10 +889,11 @@
           </aside>
 
           <div class="edu2-results" aria-busy="true">
-            <div class="edu2-results__heading">
+            <div class="edu2-results__heading catalog-results">
               <h2 id="edu2-results-title" data-edu2-results-title hidden>Найдено 0 программ</h2>
               <span class="edu2-results__heading-skeleton" data-edu2-results-heading-skeleton aria-hidden="true" hidden></span>
-              <p class="edu2-results__note" data-edu2-results-note hidden></p>
+              <p class="edu2-results__note catalog-results-count" data-edu2-results-note hidden></p>
+              <button class="catalog-results-reset" type="button" id="edu2-reset-options" hidden>Сбросить фильтры</button>
             </div>
             <p class="edu2-visually-hidden" id="edu2-results-summary" aria-live="polite" aria-atomic="true">Действующие программы</p>
 
@@ -863,11 +1086,8 @@
     }
 
     var programGrid = root.querySelector('[data-edu2-live-grid]');
-    var filtersPanel = root.querySelector('.edu2-filters');
-    var filtersToggle = root.querySelector('[data-edu2-toggle-filters]');
-    var filterOptions = root.querySelector('#edu2-filter-options');
     var compactFiltersMedia = window.matchMedia('(max-width: 760px)');
-    var compactFiltersExpanded = false;
+
     var emptyState = root.querySelector('[data-edu2-empty]');
     var emptyStateTitle = root.querySelector('[data-edu2-empty-title]');
     var emptyStateText = root.querySelector('[data-edu2-empty-text]');
@@ -881,14 +1101,14 @@
     var searchInput = root.querySelector('#edu2-search-input');
     var searchPlaceholder = searchInput ? searchInput.placeholder : '';
     var searchClearButton = root.querySelector('[data-edu2-search-clear]');
-    var resetFiltersButton = root.querySelector('[data-edu2-reset-filters]');
+    var compactResetButton = root.querySelector('#edu2-reset-options');
     var directionSelect = root.querySelector('#edu2-direction-select');
     var directionPicker = root.querySelector('[data-edu2-direction-picker]');
+    var directionSizer = root.querySelector('.edu2-direction-picker__sizer');
     var directionToggle = root.querySelector('[data-edu2-direction-toggle]');
     var directionValue = root.querySelector('[data-edu2-direction-value]');
     var directionListbox = root.querySelector('[data-edu2-direction-listbox]');
     var directionLabel = root.querySelector('#edu2-direction-label');
-    var clearDirectionButton = root.querySelector('[data-edu2-clear-direction]');
     var statusButtons = Array.prototype.slice.call(root.querySelectorAll('[data-edu2-status]'));
     var resultsPanel = root.querySelector('.edu2-results');
     var resultsSummary = root.querySelector('#edu2-results-summary');
@@ -920,8 +1140,6 @@
     var lastFocusedElement = null;
     var previousBodyOverflow = '';
     var modalInertedElements = [];
-    var stickyFiltersMedia = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 1001px)') : null;
-    var stickyFiltersFrame = 0;
     var directionTypeaheadBuffer = '';
     var directionTypeaheadTimer = null;
     var programsRequestSequence = 0;
@@ -971,7 +1189,7 @@
         t: String(program.title || ''),
         d: String(program.direction || ''),
         h: isNaN(hours) ? 0 : hours,
-        a: program.status === 'active' || String(program.mark || '') === '2026',
+        a: program.status === 'active',
         text: String(program.details || '')
       };
     }
@@ -1082,24 +1300,11 @@
     }
 
     function syncCompactFilters() {
-      if (searchInput) searchInput.placeholder = compactFiltersMedia.matches ? 'Название или тема' : searchPlaceholder;
-      if (!filtersToggle || !filterOptions) return;
-      var expanded = !compactFiltersMedia.matches || compactFiltersExpanded;
-      if (!expanded && filterOptions.contains(document.activeElement)) filtersToggle.focus({ preventScroll: true });
-      filterOptions.hidden = !expanded;
-      filtersToggle.setAttribute('aria-expanded', String(expanded));
+      searchInput.placeholder = compactFiltersMedia.matches ? 'Название или тема' : searchPlaceholder;
     }
-
-    if (filtersToggle) {
-      filtersToggle.addEventListener('click', function () {
-        compactFiltersExpanded = !compactFiltersExpanded;
-        if (!compactFiltersExpanded) closeDirectionPicker(false);
-        syncCompactFilters();
-      });
-      if (typeof compactFiltersMedia.addEventListener === 'function') compactFiltersMedia.addEventListener('change', syncCompactFilters);
-      else compactFiltersMedia.addListener(syncCompactFilters);
-      syncCompactFilters();
-    }
+    if (compactFiltersMedia.addEventListener) compactFiltersMedia.addEventListener('change', syncCompactFilters);
+    else compactFiltersMedia.addListener(syncCompactFilters);
+    syncCompactFilters();
 
     function getMoreProgramsLabel(count) {
       var lastTwoDigits = count % 100;
@@ -1158,26 +1363,6 @@
 
 
 
-    function updateStickyFiltersState() {
-      stickyFiltersFrame = 0;
-      if (!filtersPanel) return;
-
-      var canStick = !stickyFiltersMedia || stickyFiltersMedia.matches;
-      if (!canStick || window.getComputedStyle(filtersPanel).position !== 'sticky') {
-        filtersPanel.classList.remove('is-stuck');
-        return;
-      }
-
-      var stickyTop = parseFloat(window.getComputedStyle(filtersPanel).top) || 0;
-      var panelTop = filtersPanel.getBoundingClientRect().top;
-      filtersPanel.classList.toggle('is-stuck', Math.abs(panelTop - stickyTop) <= 1.5);
-    }
-
-    function requestStickyFiltersUpdate() {
-      if (!filtersPanel || stickyFiltersFrame) return;
-      stickyFiltersFrame = window.requestAnimationFrame(updateStickyFiltersState);
-    }
-
     function scrollToSection(hash, animate, updateHistory) {
       if (!/^#edu2-[a-z0-9-]+$/i.test(hash)) return false;
       var target = document.getElementById(hash.slice(1));
@@ -1204,14 +1389,13 @@
       return true;
     }
 
-    function revealFilteredResults(animate, force) {
+    function revealFilteredResults(animate) {
       var target = resultsTitle && !resultsTitle.hidden
         ? (resultsHeading || resultsTitle)
         : emptyState && !emptyState.hidden
           ? emptyState
           : null;
       if (!target) return;
-      if (!force && (!filtersPanel || !filtersPanel.classList.contains('is-stuck'))) return;
 
       window.requestAnimationFrame(function () {
         var targetRect = target.getBoundingClientRect();
@@ -1256,13 +1440,8 @@
 
     function focusResultsHeadingAfterUpdate() {
       window.requestAnimationFrame(function () {
-        var focusTarget = resultsTitle && !resultsTitle.hidden
-          ? resultsTitle
-          : resultsHeading && !resultsHeading.hidden
-            ? resultsHeading
-            : null;
-        if (!focusTarget || typeof focusTarget.focus !== 'function') return;
-
+        var focusTarget = resultsHeading;
+        if (!focusTarget || focusTarget.hidden) return;
         var hadTabindex = focusTarget.hasAttribute('tabindex');
         if (!hadTabindex) focusTarget.setAttribute('tabindex', '-1');
         focusTarget.focus({ preventScroll: true });
@@ -1278,11 +1457,11 @@
     function setCatalogControlsState(state) {
       var catalogReady = state === 'ready';
 
-      [directionSelect, directionToggle, clearDirectionButton].forEach(function (control) {
+      [directionSelect, directionToggle, compactResetButton].forEach(function (control) {
         if (control) control.disabled = !catalogReady;
       });
 
-      [searchInput, searchClearButton, resetFiltersButton].concat(statusButtons).forEach(function (control) {
+      [searchInput, searchClearButton].concat(statusButtons).forEach(function (control) {
         if (control) control.disabled = !catalogReady;
       });
 
@@ -1367,7 +1546,6 @@
     function renderProgramsLoading() {
       programData = [];
       populateDirections();
-      updateActiveDirectionFilter('all', 'Все направления');
       setProgramCountPlaceholder('…');
       root.setAttribute('data-edu2-program-source', 'api-loading');
       showCatalogState('loading', 'Загружаем программы…', 'Получаем актуальный список программ.', false);
@@ -1647,7 +1825,8 @@
         option.disabled = unavailable;
         option.hidden = shouldHide;
         option.setAttribute('aria-disabled', String(unavailable));
-        option.setAttribute('aria-label', label + '. ' + getProgramsTotalLabel(count) + (unavailable ? '. Нет программ в выбранном разделе каталога' : ''));
+        var accessibleLabel = countElement ? label + '. ' + getProgramsTotalLabel(count) : label;
+        option.setAttribute('aria-label', accessibleLabel + (unavailable ? '. Нет программ в выбранном разделе каталога' : ''));
       });
     }
 
@@ -1699,20 +1878,11 @@
       });
     }
 
-    function updateActiveDirectionFilter(value, label) {
-      var hasDirection = value && value !== 'all';
-      if (directionPicker) directionPicker.classList.toggle('has-value', hasDirection);
-      if (clearDirectionButton) {
-        clearDirectionButton.hidden = !hasDirection;
-        clearDirectionButton.setAttribute('aria-label', hasDirection ? 'Сбросить направление «' + label + '»' : 'Сбросить выбранное направление');
-      }
-      requestStickyFiltersUpdate();
-    }
-
     function renderDirectionPickerOptions() {
       if (!directionSelect || !directionListbox) return;
       closeDirectionPicker(false);
       getDirectionOptionElements().forEach(function (option) { option.remove(); });
+      var sizingLabels = document.createDocumentFragment();
 
       Array.prototype.slice.call(directionSelect.options).forEach(function (nativeOption, index) {
         var option = document.createElement('button');
@@ -1728,16 +1898,22 @@
         var label = document.createElement('span');
         label.className = 'edu2-direction-picker__option-label';
         label.textContent = option.getAttribute('data-label');
+        sizingLabels.appendChild(label.cloneNode(true));
 
-        var count = document.createElement('span');
-        count.className = 'edu2-direction-picker__option-count';
-        count.setAttribute('aria-hidden', 'true');
-
-        option.appendChild(label);
-        option.appendChild(count);
+        var content = document.createElement('span');
+        content.className = 'catalog-option-content';
+        content.appendChild(label);
+        if (nativeOption.value !== 'all') {
+          var count = document.createElement('span');
+          count.className = 'edu2-direction-picker__option-count';
+          count.setAttribute('aria-hidden', 'true');
+          content.appendChild(count);
+        }
+        option.appendChild(content);
         directionListbox.appendChild(option);
       });
 
+      directionSizer.replaceChildren(sizingLabels);
       updateDirectionOptionCounts();
       updateDirectionPickerSelection();
       applyRussianTypography(directionListbox);
@@ -1798,7 +1974,7 @@
       directionSelect.value = value;
       updateDirectionPickerSelection();
       closeDirectionPicker(true);
-      renderPrograms({ revealResults: true, animateReveal: true });
+      renderPrograms({ animateReveal: true });
     }
 
     function moveDirectionFocus(currentOption, offset) {
@@ -1848,7 +2024,6 @@
       if (!programGrid || programLoadState !== 'ready') return;
 
       var preserveLimit = Boolean(options && options.preserveLimit === true);
-      var shouldRevealResults = Boolean(options && options.revealResults === true);
       var animateReveal = Boolean(options && options.animateReveal === true);
       var animateItems = animateReveal || Boolean(options && options.animateItems === true);
       var animateFrom = Math.max(0, Number(options && options.animateFrom) || 0);
@@ -1859,11 +2034,6 @@
       var query = normalizeSearchText(rawQuery);
       var direction = directionSelect ? directionSelect.value : 'all';
       var selectedDirectionLabel = 'Все направления';
-      if (resetFiltersButton) resetFiltersButton.hidden = !query && direction === 'all' && selectedStatus === 'active';
-      if (filtersToggle) {
-        var filterCount = (selectedStatus !== 'active' ? 1 : 0) + (direction !== 'all' ? 1 : 0);
-        filtersToggle.firstChild.nodeValue = 'Фильтры' + (filterCount ? ' · ' + filterCount : '') + ' ';
-      }
 
       refreshCounts(query, direction);
       updateDirectionOptionCounts(query);
@@ -1874,7 +2044,6 @@
         directionSelect.title = selectedDirectionLabel;
         if (directionToggle) directionToggle.title = selectedDirectionLabel;
       }
-      updateActiveDirectionFilter(direction, selectedDirectionLabel);
 
       syncSearchClearVisibility();
 
@@ -1893,7 +2062,7 @@
           ? ' style="--edu2-item-delay: ' + (Math.min(programIndex - animateFrom, 7) * 36) + 'ms"'
           : '';
         var detailsAvailable = hasProgramDetails(program);
-        var statusLabel = program.a ? 'Действует в 2026' : 'Архивная программа';
+        var statusLabel = program.a ? 'Действующая программа' : 'Архивная программа';
         var archiveClass = program.a ? '' : ' is-archive';
         var missingClass = detailsAvailable ? '' : ' is-description-missing';
         var interactiveClass = detailsAvailable ? ' is-interactive' : '';
@@ -1942,16 +2111,19 @@
       }).join('');
 
       updateEmptyState(query, direction, filtered.length, rawQuery, selectedDirectionLabel);
-      if (resultsHeading) resultsHeading.hidden = filtered.length === 0;
+      if (resultsHeading) {
+        resultsHeading.hidden = false;
+      }
       if (resultsHeadingSkeleton) resultsHeadingSkeleton.hidden = true;
       if (resultsNote) {
         resultsNote.textContent = getProgramsTotalLabel(filtered.length);
-        resultsNote.hidden = Boolean(query) || direction !== 'all' || filtered.length === 0;
+        resultsNote.hidden = false;
       }
       if (resultsTitle) {
         resultsTitle.textContent = query || direction !== 'all' ? getFoundProgramsLabel(filtered.length) : getProgramsTitle();
         resultsTitle.hidden = filtered.length === 0;
       }
+      compactResetButton.hidden = direction === 'all';
       var visibleCount = Math.min(filtered.length, visibleProgramLimit);
       var usesProgressiveDisclosure = filtered.length > PAGE_SIZE;
       if (resultsFooter) resultsFooter.hidden = !usesProgressiveDisclosure;
@@ -1969,7 +2141,7 @@
       applyRussianTypography(programGrid);
       applyRussianTypography(resultsHeading);
       applyRussianTypography(resultsFooter);
-      if (shouldRevealResults) revealFilteredResults(animateReveal, forceRevealResults);
+      if (forceRevealResults) revealFilteredResults(animateReveal);
     }
 
     function resetFilters(fromEmptyState) {
@@ -1978,7 +2150,7 @@
       if (searchInput) searchInput.value = '';
       if (directionSelect) directionSelect.value = 'all';
       updateDirectionPickerSelection();
-      renderPrograms({ revealResults: true, animateReveal: true, forceRevealResults: resetWasInsideEmptyState });
+      renderPrograms({ animateReveal: true, forceRevealResults: resetWasInsideEmptyState });
       window.requestAnimationFrame(function () {
         if (searchInput) searchInput.focus({ preventScroll: true });
       });
@@ -2245,7 +2417,7 @@
 
     function renderModalProgram(program) {
       if (!program || !hasProgramDetails(program)) return false;
-      var statusLabel = program.a ? 'Действует в 2026' : 'Архивная программа';
+      var statusLabel = program.a ? 'Действующая программа' : 'Архивная программа';
       var details = String(program.text || '').trim();
 
       if (modalStatus) {
@@ -2315,11 +2487,6 @@
         });
         directionSelect.value = directionExists ? previousDirection : 'all';
         updateDirectionPickerSelection();
-        var selectedDirection = directionSelect.options[directionSelect.selectedIndex] || directionSelect.options[0];
-        updateActiveDirectionFilter(
-          selectedDirection ? selectedDirection.value : 'all',
-          selectedDirection ? (selectedDirection.getAttribute('data-label') || selectedDirection.textContent.trim()) : 'Все направления'
-        );
       }
 
       refreshCounts();
@@ -2407,7 +2574,9 @@
         if (!hash) return;
         event.preventDefault();
         event.stopPropagation();
-        scrollToSection(hash, true, true);
+        if (scrollToSection(hash, true, true) && event.detail === 0) {
+          document.getElementById(hash.slice(1)).focus({ preventScroll: true });
+        }
       });
     });
 
@@ -2435,7 +2604,7 @@
     statusButtons.forEach(function (button) {
       button.addEventListener('click', function () {
         setSelectedStatus(button.getAttribute('data-edu2-status') || 'active');
-        renderPrograms({ revealResults: true, animateReveal: true });
+        renderPrograms({ animateReveal: true });
       });
     });
 
@@ -2444,7 +2613,7 @@
         var targetStatus = emptyStateSwitchButton.getAttribute('data-edu2-target-status');
         if (!targetStatus) return;
         setSelectedStatus(targetStatus);
-        renderPrograms({ revealResults: true, animateReveal: true, forceRevealResults: true });
+        renderPrograms({ animateReveal: true, forceRevealResults: true });
         focusResultsHeadingAfterUpdate();
       });
     }
@@ -2452,7 +2621,7 @@
       emptyStateClearSearchButton.addEventListener('click', function () {
         if (!searchInput) return;
         searchInput.value = '';
-        renderPrograms({ revealResults: true, animateReveal: true, forceRevealResults: true });
+        renderPrograms({ animateReveal: true, forceRevealResults: true });
         window.requestAnimationFrame(function () {
           searchInput.focus({ preventScroll: true });
         });
@@ -2469,39 +2638,36 @@
         if (resetMode === 'direction' && directionSelect) {
           directionSelect.value = 'all';
           updateDirectionPickerSelection();
-          renderPrograms({ revealResults: true, animateReveal: true, forceRevealResults: true });
+          renderPrograms({ animateReveal: true, forceRevealResults: true });
           window.requestAnimationFrame(function () {
-            if (filterOptions && filterOptions.hidden) filtersToggle.focus({ preventScroll: true });
-            else if (directionToggle) directionToggle.focus({ preventScroll: true });
+            if (directionToggle) directionToggle.focus({ preventScroll: true });
           });
           return;
         }
 
         if (resetMode === 'status') {
           setSelectedStatus('active');
-          renderPrograms({ revealResults: true, animateReveal: true, forceRevealResults: true });
+          renderPrograms({ animateReveal: true, forceRevealResults: true });
           window.requestAnimationFrame(function () {
             var activeStatusButton = statusButtons.filter(function (button) {
               return button.getAttribute('data-edu2-status') === 'active';
             })[0];
-            if (filterOptions && filterOptions.hidden) filtersToggle.focus({ preventScroll: true });
-            else if (activeStatusButton) activeStatusButton.focus({ preventScroll: true });
+            if (activeStatusButton) activeStatusButton.focus({ preventScroll: true });
           });
         }
       });
     }
     if (retryButton) retryButton.addEventListener('click', loadProgramsFromApi);
-    if (resetFiltersButton) resetFiltersButton.addEventListener('click', function () { resetFilters(false); });
     if (searchInput) {
       searchInput.addEventListener('input', function () {
         syncSearchClearVisibility();
-        renderPrograms({ revealResults: true });
+        renderPrograms();
       });
     }
     if (directionSelect) {
       directionSelect.addEventListener('change', function () {
         updateDirectionPickerSelection();
-        renderPrograms({ revealResults: true, animateReveal: true });
+        renderPrograms({ animateReveal: true });
       });
     }
 
@@ -2572,25 +2738,23 @@
       }
     });
 
-    if (clearDirectionButton) {
-      clearDirectionButton.addEventListener('click', function () {
-        if (!directionSelect) return;
-        directionSelect.value = 'all';
-        updateDirectionPickerSelection();
-        closeDirectionPicker(false);
-        renderPrograms({ revealResults: true, animateReveal: true });
-        window.requestAnimationFrame(function () {
-          if (directionToggle) directionToggle.focus({ preventScroll: true });
-        });
+    compactResetButton.addEventListener('click', function () {
+      if (!directionSelect) return;
+      directionSelect.value = 'all';
+      updateDirectionPickerSelection();
+      closeDirectionPicker(false);
+      renderPrograms({ animateReveal: true });
+      window.requestAnimationFrame(function () {
+        if (directionToggle) directionToggle.focus({ preventScroll: true });
       });
-    }
+    });
 
     if (searchClearButton) {
       searchClearButton.addEventListener('click', function () {
         if (searchInput) {
           searchInput.value = '';
           syncSearchClearVisibility();
-          renderPrograms({ revealResults: true, animateReveal: true });
+          renderPrograms({ animateReveal: true });
           searchInput.focus({ preventScroll: true });
         }
       });
@@ -2676,22 +2840,15 @@
       }
     });
 
-    window.addEventListener('scroll', requestStickyFiltersUpdate, { passive: true });
 
     window.addEventListener('resize', function () {
       closeDirectionPicker(false);
-      requestStickyFiltersUpdate();
       if (!programModal || programModal.hidden) return;
       window.requestAnimationFrame(updateModalBodyOverflow);
     });
 
-    if (stickyFiltersMedia) {
-      if (typeof stickyFiltersMedia.addEventListener === 'function') stickyFiltersMedia.addEventListener('change', requestStickyFiltersUpdate);
-      else if (typeof stickyFiltersMedia.addListener === 'function') stickyFiltersMedia.addListener(requestStickyFiltersUpdate);
-    }
 
     applyRussianTypography(root);
-    requestStickyFiltersUpdate();
     loadProgramsFromApi();
     alignInitialHash();
   })();

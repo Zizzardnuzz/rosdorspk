@@ -14,6 +14,7 @@
 
 <div class="kb-site" id="kb-site">
 
+  <a class="site-skip-link" href="#regulations-main">Перейти к основному содержанию</a>
   <header class="edu2-chrome edu2-chrome-header">
     <div class="edu2-chrome-container edu2-chrome-header__inner">
       <a class="edu2-chrome-brand" href="index.html" aria-label="РОСДОРСПК — главная">
@@ -62,7 +63,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="regulations-main" tabindex="-1" data-site-back-top>
     <section class="kb-hero panorama" id="top" aria-labelledby="kb-title">
       <div class="kb-container kb-hero__layout panorama__layout">
         <div class="kb-hero__content panorama__content">
@@ -77,19 +78,11 @@
       <div class="panorama__visual" aria-hidden="true"></div>
     </section>
 
-    <section class="kb-section kb-catalog" id="kb-catalog" aria-labelledby="kb-catalog-title">
+    <section class="kb-section kb-catalog" id="kb-catalog" aria-labelledby="kb-catalog-title" tabindex="-1">
       <div class="kb-container kb-catalog-layout">
         <aside class="kb-filter-panel" aria-labelledby="kb-filters-title">
           <h2 class="kb-filter-heading" id="kb-filters-title">Подбор материалов</h2>
-          <div class="kb-search-field">
-            <label class="kb-visually-hidden" for="kb-search">Поиск по выпускам и документам</label>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
-            <input id="kb-search" type="search" placeholder="Поиск материалов" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
-            <button class="kb-search-clear" id="kb-search-clear" type="button" aria-label="Очистить поиск" hidden>×</button>
-          </div>
-
-          <p class="kb-filter-label kb-filter-label--type">Тип материала</p>
-          <div class="kb-type-segment" id="kb-type-filter" role="group" aria-label="Тип материала">
+          <div class="kb-type-segment catalog-tabs" id="kb-type-filter" role="group" aria-label="Тип материала">
             <button type="button" class="is-active" data-kb-type-value="" aria-pressed="true" disabled>
               <span>Все</span><strong data-kb-count>…</strong>
             </button>
@@ -101,21 +94,19 @@
             </button>
           </div>
 
-          <div class="kb-picker" data-kb-picker="year">
-            <span class="kb-filter-label" id="kb-year-label"><span class="kb-label--full">Год публикации</span><span class="kb-label--compact">Год</span></span>
-            <button class="kb-picker__trigger" id="kb-year-trigger" type="button" aria-labelledby="kb-year-label kb-year-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="kb-year-listbox" disabled>
-              <span id="kb-year-value" data-kb-picker-value>Все годы</span>
-              <span class="kb-picker__chevron" aria-hidden="true"></span>
-            </button>
-            <div class="kb-picker__menu" id="kb-year-listbox" role="listbox" aria-label="Год публикации" hidden></div>
-            <select class="kb-picker__native" id="kb-year-filter" aria-hidden="true" tabindex="-1" hidden>
-              <option value="">Все годы</option>
-            </select>
+          <div class="kb-search-field catalog-search">
+            <label class="kb-visually-hidden" for="kb-search">Поиск по выпускам и документам</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+            <input id="kb-search" type="search" placeholder="Поиск материалов" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+            <button class="kb-search-clear" id="kb-search-clear" type="button" aria-label="Очистить поиск" hidden>×</button>
           </div>
 
+          <button class="kb-mobile-filters catalog-filter-button" id="kb-mobile-filters" type="button" aria-controls="kb-extra-filters" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Фильтры <span id="kb-extra-count" hidden></span>
+          </button>
           <div class="kb-picker kb-picker--sort" data-kb-picker="sort">
             <span class="kb-filter-label" id="kb-sort-label"><span class="kb-label--full">Порядок материалов</span><span class="kb-label--compact">Сортировка</span></span>
-            <button class="kb-picker__trigger" id="kb-sort-trigger" type="button" aria-labelledby="kb-sort-label kb-sort-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="kb-sort-listbox" disabled>
+            <button class="kb-picker__trigger catalog-sort-button" id="kb-sort-trigger" type="button" aria-labelledby="kb-sort-label kb-sort-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="kb-sort-listbox" disabled>
               <span id="kb-sort-value" data-kb-picker-value>Сначала новые</span>
               <span class="kb-picker__chevron" aria-hidden="true"></span>
             </button>
@@ -126,19 +117,31 @@
             </select>
           </div>
 
-          <button id="kb-reset" class="kb-reset-button" type="button" aria-label="Сбросить все фильтры" title="Сбросить все фильтры" hidden>
-            <span class="kb-reset-button__icon" aria-hidden="true">↺</span>
-            <span class="kb-reset-button__label">Сбросить фильтры</span>
-          </button>
+          <div id="kb-extra-filters" class="kb-extra-filters">
+            <div class="kb-picker" data-kb-picker="year">
+              <span class="kb-filter-label" id="kb-year-label"><span class="kb-label--full">Год публикации</span><span class="kb-label--compact">Год</span></span>
+              <button class="kb-picker__trigger" id="kb-year-trigger" type="button" aria-labelledby="kb-year-label kb-year-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="kb-year-listbox" disabled>
+                <span id="kb-year-value" data-kb-picker-value>Все годы</span>
+                <span class="kb-picker__chevron" aria-hidden="true"></span>
+              </button>
+              <div class="kb-picker__menu" id="kb-year-listbox" role="listbox" aria-label="Год публикации" hidden></div>
+              <select class="kb-picker__native" id="kb-year-filter" aria-hidden="true" tabindex="-1" hidden>
+                <option value="">Все годы</option>
+              </select>
+            </div>
+
+
+          </div>
 
         </aside>
 
         <div class="kb-catalog-results">
-        <div class="kb-results-head">
+        <div class="kb-results-head catalog-results">
           <div>
             <h2 id="kb-catalog-title" tabindex="-1">Каталог материалов</h2>
-            <p id="kb-results-count" aria-live="polite">Загружаем материалы…</p>
+            <p id="kb-results-count" class="catalog-results-count" aria-live="polite">Загружаем материалы…</p>
           </div>
+          <button class="catalog-results-reset" type="button" id="kb-reset-options" hidden disabled>Сбросить фильтры</button>
         </div>
 
         <div class="kb-document-list" id="kb-document-list" role="list" aria-labelledby="kb-catalog-title" aria-busy="true">
@@ -195,10 +198,6 @@
 </footer>
 </div>
 
-<button class="kb-back-top" id="kb-back-top" type="button" aria-label="Наверх" title="Наверх">
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"></path></svg>
-</button>
-
 <div class="kb-modal" id="kb-modal" aria-hidden="true" hidden>
   <div class="kb-modal__backdrop" data-kb-modal-close></div>
   <div class="kb-modal__content" role="dialog" aria-modal="true" aria-labelledby="kb-modal-title" aria-describedby="kb-modal-summary" tabindex="-1">
@@ -218,9 +217,238 @@
 </div>
 
 <style>
+/* Shared catalog styles. Keep this block identical on education, webinars and regulations pages. */
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) {
+  --catalog-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --catalog-text: var(--site-dark-text, #52647c);
+  --catalog-line: var(--site-dark-line, #d7e0eb);
+  --catalog-paper: var(--site-dark-surface, #fff);
+  --catalog-blue: var(--site-dark-link, #0a58ca);
+  --catalog-search-muted: var(--site-dark-muted, #61748d);
+  padding-top: 24px;
+}
+#edu2-programs > .edu2-container, .wbn-page #webinars-catalog-start, #kb-catalog > .kb-container {
+  width: min(1120px, calc(100% - 32px)); margin-inline: auto;
+}
+
+/* Actual controls share these rules, including the placeholder and selected counts. */
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs {
+  display: flex; align-items: stretch; justify-content: flex-start; flex-flow: row wrap;
+  gap: 4px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button {
+  display: inline-flex; flex: 0 1 auto; flex-direction: row; align-items: center; justify-content: center;
+  gap: 6px; width: auto; min-width: 0; height: auto; min-height: 44px; margin: 0; padding: 8px;
+  border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--catalog-text);
+  box-shadow: none; font: 400 12px/18px var(--catalog-font); letter-spacing: normal; white-space: nowrap;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button:hover {
+  background: var(--site-dark-raised, #edf2f9);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button[aria-pressed="true"] {
+  border-color: var(--site-dark-line, #d8e4f7); background: var(--site-dark-tint, #eaf1fd);
+  color: var(--catalog-blue); box-shadow: none; font-weight: 600;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs button > :is(strong, [id^="catalog-count-"]) {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 24px; height: 20px;
+  padding: 0 6px; border-radius: 5px; color: var(--catalog-text); background: var(--site-dark-hover, #e8edf4);
+  font: 600 12px/18px var(--catalog-font); font-variant-numeric: tabular-nums;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs button[aria-pressed="true"] > :is(strong, [id^="catalog-count-"]) {
+  color: var(--catalog-blue); background: var(--site-dark-tint-strong, #dce8fc);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search {
+  display: flex; align-items: center; width: 100%; min-width: 0; height: 48px; min-height: 48px; gap: 12px;
+  margin: 0; padding: 0 15px; border: 1px solid var(--catalog-line); border-radius: 11px;
+  background: var(--catalog-paper); color: var(--catalog-search-muted); box-shadow: none;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search:focus-within {
+  border-color: var(--site-dark-focus, #7da5df); box-shadow: 0 0 0 3px var(--site-dark-tint, #e4edfc);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search > svg {
+  display: block; width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search > input {
+  appearance: none; flex: 1; width: 100%; min-width: 0; height: 46px; min-height: 0;
+  padding: 0; margin: 0; border: 0; background: transparent; color: var(--site-dark-ink, #17263d);
+  font: 400 16px/24px var(--catalog-font); letter-spacing: normal;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-search > input::placeholder {
+  color: var(--catalog-search-muted); font: inherit; letter-spacing: inherit; opacity: 1;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-filter-button, .catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger) {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0;
+  height: auto; min-height: 44px; margin: 0; padding: 8px 12px; border: 1px solid var(--catalog-line);
+  border-radius: 9px; background: var(--catalog-paper); color: var(--catalog-text);
+  font: 400 13px/20px var(--catalog-font); letter-spacing: normal; text-align: left;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-filter-button[aria-expanded="true"] {
+  border-color: var(--site-dark-line-strong, #8aaddd); background: var(--site-dark-tint, #edf3fd);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-filter-button > svg {
+  order: -1; display: block; flex: 0 0 18px; width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 1.7;
+}
+:is(#webinars-catalog-start, #kb-catalog) .catalog-sort-button {
+  justify-content: flex-end; border-color: transparent; background: transparent; padding-inline: 0 6px;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger):not(.catalog-sort-button) {
+  justify-content: space-between;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger)[aria-expanded="true"]:not(.catalog-sort-button) {
+  background: var(--site-dark-surface-soft, #f5f8ff); border-color: var(--site-dark-line-strong, #8aaddd);
+  box-shadow: none;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger) > span:first-child {
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger)::after {
+  box-sizing: border-box; content: ""; flex: none; width: 6px; height: 6px; margin: -3px 2px 0 0;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.catalog-picker-trigger, .wbn-picker-trigger, .kb-picker__trigger)[aria-expanded="true"]::after {
+  transform: rotate(225deg); margin-top: 3px;
+}
+:is(#webinars-catalog-start, #kb-catalog) :is(.wbn-picker-trigger > svg, .kb-picker__chevron),
+#edu2-programs .edu2-direction-picker__chevron { display: none; }
+
+/* Use the same listbox styling for direction, year, materials and sorting. */
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__menu, .wbn-picker-menu, .kb-picker__menu) {
+  top: calc(100% + 7px); max-height: min(340px, 60dvh); padding: 5px;
+  border: 1px solid var(--catalog-line); border-radius: 12px; background: var(--catalog-paper);
+  box-shadow: 0 12px 36px #203c5b1c, 0 2px 6px #203c5b08; overscroll-behavior: contain; scrollbar-width: thin;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option) {
+  display: grid; grid-template-columns: minmax(0,1fr) 14px; align-items: center; gap: 8px;
+  width: 100%; min-height: 44px; margin: 0; padding: 9px 11px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--catalog-text);
+  font: 400 13px/1.5 var(--catalog-font); letter-spacing: normal; text-align: left; cursor: pointer;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option) > span:first-child {
+  display: block; grid-column: 1; min-width: 0; overflow-wrap: anywhere;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option-count, .wbn-picker-count, .kb-picker__option-count) {
+  color: var(--catalog-search-muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+:is(.edu2-direction-picker__option-count, .kb-picker__option-count)::before { content: "\00a0("; }
+:is(.edu2-direction-picker__option-count, .kb-picker__option-count)::after { content: ")"; }
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option)::after {
+  position: static; content: ""; grid-column: 2; width: 14px; height: 14px;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option)[aria-selected="true"] {
+  color: var(--catalog-blue); background: var(--site-dark-tint, #edf3fd); font-weight: 600;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option)[aria-selected="true"]::after {
+  background: currentColor; clip-path: polygon(14% 45%,37% 67%,85% 18%,96% 29%,37% 88%,3% 56%);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option):not([aria-selected="true"]):hover {
+  background: var(--site-dark-raised, #f0f4fa);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) :is(.edu2-direction-picker__option, .wbn-picker-option, .kb-picker__option):focus-visible {
+  outline: 0; box-shadow: inset 0 0 0 1px var(--site-dark-focus, #7da5df);
+}
+
+/* Map the existing form controls into the same three rows. */
+#edu2-programs .edu2-catalog__layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "filters" "results"; gap: 0; }
+#edu2-programs .edu2-filters, #kb-catalog .kb-filter-panel { position: relative; top: auto; border: 0; border-radius: 0; background: transparent; padding: 0; box-shadow: none; }
+#edu2-programs .edu2-filters__options { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; padding: 0; }
+#edu2-programs .edu2-filter-group--search { grid-area: auto; margin: 16px 0 10px; }
+#edu2-programs .edu2-filter-group__label, #kb-catalog .kb-picker > .kb-filter-label {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+#webinars-catalog-start .catalog-tabs { margin-bottom: 16px; }
+#webinars-catalog-start .archive-controls, #kb-catalog .kb-filter-panel {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 8px;
+}
+#webinars-catalog-start .archive-controls { margin-top: 10px; }
+#webinars-catalog-start .wbn-mobile-filters, #kb-catalog .kb-mobile-filters { grid-column: 1; }
+#webinars-catalog-start .wbn-sort-label, #kb-catalog .kb-picker--sort { grid-column: 2; min-width: 0; width: 100%; margin: 0; }
+#webinars-catalog-start .wbn-sort-label { grid-row: 1; }
+#webinars-catalog-start .wbn-filter-fields { display: none; }
+#webinars-catalog-start .archive-controls.is-filters-open > .wbn-filter-fields {
+  display: grid; grid-column: 1/-1; grid-row: 2; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding-top: 0;
+}
+#webinars-catalog-start .wbn-topic-picker { grid-column: 1/-1; }
+#webinars-catalog-start .wbn-topic-picker .wbn-picker-menu { width: 100%; }
+#kb-catalog .kb-filter-heading { display: none; }
+#kb-catalog .catalog-tabs { grid-column: 1/-1; margin-bottom: 6px; }
+#kb-catalog .catalog-search, #kb-catalog .kb-extra-filters { grid-column: 1/-1; min-width: 0; }
+#kb-catalog .kb-mobile-filters[aria-expanded="false"] ~ .kb-extra-filters { display: none; }
+#kb-catalog .kb-catalog-layout { grid-template-columns: minmax(0,1fr); gap: 0; }
+#kb-catalog .kb-mobile-filters span:not([hidden]) {
+  min-width: 20px; padding: 0 5px; border-radius: 5px; background: var(--site-dark-tint-strong,#e4edfc);
+  color: var(--catalog-blue); font-size: 12px; font-weight: 600;
+}
+
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-results:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 40px; margin: 0; padding: 0;
+}
+#kb-catalog .catalog-results > div { min-width: 0; }
+#edu2-programs .edu2-results:not([aria-busy]) .catalog-results h2,
+#kb-catalog .catalog-results h2 {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-results-count {
+  margin: 0; color: var(--site-dark-muted, #546981); font: 400 12px/18px var(--catalog-font);
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-results-reset:not([hidden]) {
+  display: inline-flex; align-items: center; flex: none; min-height: 44px; padding: 4px 0 4px 8px;
+  border: 0; border-radius: 5px; background: transparent; color: var(--catalog-blue);
+  font: 500 12px/18px var(--catalog-font); cursor: pointer;
+}
+:is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-results-reset:hover {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+#edu2-programs [data-edu2-reset-mode="direction"] { display: none; }
+
+@media (max-width: 760px) {
+  #edu2-programs .edu2-status-filter__full, #kb-type-filter .kb-label--full { display: none; }
+  #edu2-programs .edu2-status-filter__compact, #kb-type-filter .kb-label--compact { display: inline; }
+}
+@media (min-width: 761px) {
+  :is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button {
+    padding-inline: 12px; font-size: 13px;
+  }
+  #edu2-programs .edu2-direction-picker__menu { width: 100%; max-width: none; }
+  #webinars-catalog-start .wbn-mobile-filters, #kb-catalog .kb-mobile-filters { display: none; }
+  #webinars-catalog-start .wbn-sort-label, #kb-catalog .kb-picker--sort { width: 168px; justify-self: end; }
+  #webinars-catalog-start .archive-controls {
+    grid-template-columns: minmax(0,380px) repeat(2,minmax(0,190px)) minmax(168px,1fr);
+  }
+  #webinars-catalog-start .archive-controls > .wbn-filter-fields,
+  #webinars-catalog-start .archive-controls.is-filters-open > .wbn-filter-fields {
+    display: contents;
+  }
+  #webinars-catalog-start .wbn-topic-picker { grid-column: 1; }
+  #webinars-catalog-start .wbn-sort-label { grid-column: 4; }
+  #kb-catalog .kb-filter-panel { grid-template-columns: minmax(0,190px) minmax(0,1fr); }
+  #kb-catalog .kb-mobile-filters[aria-expanded="false"] ~ .kb-extra-filters { display: block; }
+  #kb-catalog .kb-extra-filters { grid-column: 1; grid-row: 3; }
+  #kb-catalog .kb-picker--sort { grid-row: 3; }
+}
+@media (min-width: 1001px) {
+  #edu2-programs .edu2-filters__options { grid-template-columns: fit-content(65%) minmax(0,1fr); }
+  #edu2-programs :is(.edu2-filter-group--status,.edu2-filter-group--search) { grid-column: 1/-1; }
+  #edu2-programs .edu2-filters__help {
+    display: flex; align-items: center; justify-self: end; gap: 8px;
+    margin: 0; padding: 0; border: 0;
+  }
+  #edu2-programs .edu2-filters__help p { color: var(--catalog-search-muted); font-size: 13px; }
+  #edu2-programs .edu2-filters__help a { margin: 0; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  :is(#edu2-programs, #webinars-catalog-start, #kb-catalog) .catalog-tabs > button {
+    flex: 1 1 0; flex-direction: column; min-height: 50px; padding: 4px 2px; gap: 2px;
+  }
+}
+/* End shared catalog styles. */
+
 
   html, body { max-width: 100%; overflow-x: clip; }
-  body.kb-modal-lock { overflow: hidden; }
   .kb-site, .kb-modal {
     --kb-blue: var(--site-dark-link, #0a58ca); --kb-blue-dark: var(--site-dark-link-hover, #0849a8);     --kb-ink: var(--site-dark-ink, #172b46); --kb-text: var(--site-dark-text, #475b74); --kb-muted: var(--site-dark-muted, #728096);
     --kb-line: var(--site-dark-line, #e1e7ef); --kb-surface: var(--site-dark-surface-soft, #f6f8fb);
@@ -235,7 +463,7 @@
   .kb-site main a:focus-visible, .kb-site main button:focus-visible, .kb-modal a:focus-visible, .kb-modal button:focus-visible { outline: 3px solid var(--site-dark-focus, #9bc0f8); outline-offset: 3px; }
   .kb-site main button:disabled { cursor: wait; }
   .kb-site main button:disabled:not(.kb-search-clear) { opacity: .55; }
-  .kb-search-clear[hidden], .kb-reset-button[hidden], .kb-picker__menu[hidden], .kb-load-more[hidden], .kb-load-more-wrap[hidden], .kb-modal[hidden] { display: none !important; }
+  .kb-search-clear[hidden], .kb-picker__menu[hidden], .kb-load-more[hidden], .kb-load-more-wrap[hidden], .kb-modal[hidden] { display: none !important; }
 
   /* Panoramic intro follows the home and results pages. */
   
@@ -260,7 +488,6 @@
   .kb-filter-panel { position: sticky; z-index: 40; top: calc(var(--kb-filter-sticky-top, 76px) + 20px); display: grid; gap: 20px; min-width: 0; padding: 20px 16px; border: 1px solid var(--kb-line); border-radius: 16px; background: var(--site-dark-surface, #fff); }
   .kb-filter-heading { margin: 0; color: var(--kb-ink); font-size: 14px; font-weight: 650; }
   .kb-filter-label { display: block; margin: 0 0 8px; color: var(--site-dark-muted, #5d6e84); font-size: 12px; font-weight: 650; letter-spacing: .01em; }
-  .kb-filter-label--type { margin-bottom: -12px; }
   .kb-label--compact { display: none; }
   .kb-type-segment { display: grid; gap: 4px; }
   .kb-type-segment button { display: flex; min-width: 0; min-height: 42px; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; border: 0; border-radius: 9px; color: var(--site-dark-text, #4f617b); background: transparent; font-size: 13px; font-weight: 550; text-align: left; cursor: pointer; transition: background .15s, color .15s; }
@@ -290,9 +517,6 @@
   .kb-picker__option[aria-selected="true"] { color: var(--kb-blue); background: var(--site-dark-tint, #edf4ff); }
   .kb-picker__option[aria-selected="true"]::after { position: absolute; right: 10px; content: "✓"; }
   .kb-picker__native { display: none !important; }
-  .kb-reset-button { display: flex; min-height: 40px; align-items: center; justify-content: center; gap: 7px; padding: 0 8px; border: 1px solid var(--kb-line); border-radius: 9px; color: var(--kb-text); background: var(--site-dark-surface, #fff); font-size: 12px; cursor: pointer; }
-  .kb-reset-button:hover { color: var(--kb-blue); background: var(--site-dark-surface-soft, #f5f8fd); }
-  .kb-reset-button__icon { font-size: 19px; }
   .kb-filter-panel.has-load-error button:disabled, .kb-filter-panel.has-load-error input:disabled { cursor: not-allowed; }
 
   .kb-catalog-results { min-width: 0; }
@@ -310,8 +534,8 @@
   .kb-year-heading h3 { margin: 0; color: var(--site-dark-muted, #53647a); font-size: 15px; font-weight: 650; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
   .kb-year-heading h3:focus { outline: none; }
   .kb-year-heading span { order: 1; color: var(--site-dark-muted, #62738b); font-size: 12px; }
-  .kb-document-card { --kb-doc-accent: var(--site-dark-link, #477bbd); --kb-doc-soft: var(--site-dark-tint, #f0f5fd); position: relative; display: grid; min-width: 0; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 18px; padding: 18px 20px; border: 1px solid var(--kb-line); border-radius: 14px; background: var(--site-dark-surface, #fff); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
-  .kb-document-card.kb-doc--fsnb { --kb-doc-accent: var(--site-dark-warm, #a06b38); --kb-doc-soft: var(--site-dark-warm-surface, #fcf5ed); }
+  .kb-document-card { --kb-doc-accent: var(--site-dark-link, #38699f); --kb-doc-soft: var(--site-dark-tint, #f0f5fd); position: relative; display: grid; min-width: 0; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 18px; padding: 18px 20px; border: 1px solid var(--kb-line); border-radius: 14px; background: var(--site-dark-surface, #fff); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .kb-document-card.kb-doc--fsnb { --kb-doc-accent: var(--site-dark-warm, #865926); --kb-doc-soft: var(--site-dark-warm-surface, #fcf5ed); }
   .kb-document-card:hover, .kb-document-card:focus-within { border-color: var(--site-dark-line-strong, #b8cce8); box-shadow: 0 4px 14px #203c6509; }
   .kb-document-main { min-width: 0; }
   .kb-document-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin-bottom: 7px; }
@@ -350,16 +574,10 @@
   .kb-skeleton__body span:last-child { width: 65%; height: 10px; }
   .kb-skeleton__actions { grid-column: 2; align-self: center; }
   .kb-skeleton__actions span { display: block; width: 112px; height: 40px; border-radius: 9px; background: var(--site-dark-raised, #edf1f6); }
-  .kb-back-top { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom,0px)); right: calc(22px + env(safe-area-inset-right,0px)); z-index: 90; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--site-dark-line, #dce4ef); border-radius: 13px; background: var(--site-dark-surface, #fff); color: var(--site-dark-link, #0a58ca); box-shadow: 0 4px 18px #203c5b14; cursor: pointer; visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .16s, transform .16s, visibility .16s, background .15s, border-color .15s, box-shadow .15s; }
-  .kb-back-top.is-visible { visibility: visible; opacity: 1; pointer-events: auto; transform: translateY(0); }
-  .kb-back-top:hover { border-color: var(--site-dark-line-strong, #b6ccec); background: var(--site-dark-tint, #edf3fd); box-shadow: 0 5px 20px #203c5b1a; }
-  .kb-back-top:active { background: var(--site-dark-tint-strong, #e2ecfc); }
-  .kb-back-top:focus-visible { outline: 3px solid var(--site-dark-focus, #80aaff); outline-offset: 4px; }
-  .kb-back-top svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
   /* Reading dialog: tinted heading, scrollable contents, persistent PDF action. */
   .kb-modal { --kb-category-accent: var(--site-dark-link, #2b6cb0); --kb-category-soft: var(--site-dark-tint, #eaf4ff); --kb-category-line: var(--site-dark-line, #cce0f5); position: fixed; inset: 0; z-index: 999999; display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity .18s; }
-  .kb-modal[data-kb-theme="fsnb"] { --kb-category-accent: var(--site-dark-warm, #c05621); --kb-category-soft: var(--site-dark-warm-surface, #fff3e8); --kb-category-line: var(--site-dark-line, #f0d7c2); }
+  .kb-modal[data-kb-theme="fsnb"] { --kb-category-accent: var(--site-dark-warm, #a4481d); --kb-category-soft: var(--site-dark-warm-surface, #fff3e8); --kb-category-line: var(--site-dark-line, #f0d7c2); }
   .kb-modal.is-active { opacity: 1; pointer-events: auto; }
   .kb-modal__backdrop { position: absolute; inset: 0; background: var(--site-dark-scrim, #14243d80); backdrop-filter: blur(3px); }
   .kb-modal__content { position: relative; display: flex; flex-direction: column; width: min(820px,100%); max-height: calc(100vh - 48px); max-height: min(860px,calc(100dvh - 48px)); padding: 0; overflow: hidden; border: 1px solid var(--site-dark-shimmer, #ffffff99); border-radius: 20px; background: var(--site-dark-surface, #fff); box-shadow: 0 24px 80px #081c3b33; transform: translateY(8px); transition: transform .18s; }
@@ -409,8 +627,7 @@
     .kb-container { width: min(720px,calc(100% - 32px)); }
     .kb-catalog-layout { grid-template-columns: 1fr; gap: 26px; }
     .kb-filter-panel { position: relative; top: auto; grid-template-columns: 1fr 1fr; gap: 16px; padding: 18px; }
-    .kb-filter-heading, .kb-filter-label--type { display: none; }
-    .kb-search-field, .kb-type-segment, .kb-reset-button { grid-column: 1 / -1; }
+    .kb-search-field, .kb-type-segment { grid-column: 1 / -1; }
     .kb-type-segment { display: grid; grid-template-columns: max-content max-content minmax(0,1fr); gap: 4px; padding: 4px; border-radius: 10px; background: var(--site-dark-raised, #f3f6fa); }
     .kb-type-segment button { justify-content: space-between; min-height: 44px; padding: 0 10px; gap: 8px; font-size: 13px; }
     .kb-type-segment button > span { min-width: 0; overflow-wrap: anywhere; }
@@ -466,8 +683,7 @@
     .kb-type-segment button strong { height: 16px; font-size: 11px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .kb-back-top { transform: none; }
-    .kb-site main *, .kb-site main *::before, .kb-site main *::after, .kb-modal, .kb-modal *, .kb-back-top { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .kb-site main *, .kb-site main *::before, .kb-site main *::after, .kb-modal, .kb-modal * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
   .kb-details-button:hover .kb-details-button__label, .kb-details-button:focus-visible .kb-details-button__label { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -862,7 +1078,7 @@
     }
 
     function setCatalogControlsDisabled(isDisabled) {
-      ['kb-search', 'kb-year-filter', 'kb-sort', 'kb-year-trigger', 'kb-sort-trigger', 'kb-search-clear', 'kb-reset'].forEach(id => {
+      ['kb-search', 'kb-mobile-filters', 'kb-year-filter', 'kb-sort', 'kb-year-trigger', 'kb-sort-trigger', 'kb-search-clear', 'kb-reset-options'].forEach(id => {
         const control = byId(id);
         if (control) control.disabled = isDisabled;
       });
@@ -1009,11 +1225,11 @@
       const yearCounts = name === 'year' ? getYearPickerCounts() : null;
       picker.listbox.innerHTML = options.map((option, index) => {
         const isSelected = Boolean(selected && option.value === selected.value);
-        const count = yearCounts ? (yearCounts.get(option.value) || 0) : null;
+        const count = yearCounts && option.value ? (yearCounts.get(option.value) || 0) : null;
         return '<button class="kb-picker__option" id="' + picker.config.listboxId + '-option-' + index + '" type="button" role="option" data-kb-picker-option="' + escapeHtml(option.value) + '" aria-selected="' + String(isSelected) + '" tabindex="-1">' +
-          '<span class="kb-picker__option-label">' + escapeHtml(option.textContent) + '</span>' +
+          '<span class="catalog-option-content"><span class="kb-picker__option-label">' + escapeHtml(option.textContent) + '</span>' +
           (count === null ? '' : '<span class="kb-picker__option-count">' + escapeHtml(catalogLoadComplete ? count : '…') + '</span>') +
-        '</button>';
+          '</span></button>';
       }).join('');
       applyRussianTypography(picker.value);
       applyRussianTypography(picker.listbox);
@@ -1381,15 +1597,12 @@
     function getYearPickerCounts() {
       const counts = new Map();
       const query = normalizeSearch(state.query);
-      let total = 0;
       for (const item of getCatalogDocuments()) {
         if (state.type && getPublicCatalogType(item) !== state.type) continue;
         if (query && !matchesSearchText(getSearchText(item), query)) continue;
         const year = getYear(item);
         counts.set(year, (counts.get(year) || 0) + 1);
-        total++;
       }
-      counts.set('', total);
       return counts;
     }
 
@@ -1532,51 +1745,73 @@
       }).join('');
     }
 
+    const extraToggle = byId('kb-mobile-filters');
+    const extraFilters = byId('kb-extra-filters');
+    const sortPicker = byId('kb-sort-trigger').closest('.kb-picker');
+    const wideCatalog = window.matchMedia('(min-width: 761px)');
+    function orderCatalogPickers() {
+      if (wideCatalog.matches) extraFilters.after(sortPicker);
+      else extraFilters.before(sortPicker);
+    }
+    if (wideCatalog.addEventListener) wideCatalog.addEventListener('change', orderCatalogPickers);
+    else wideCatalog.addListener(orderCatalogPickers);
+    orderCatalogPickers();
+    extraToggle.addEventListener('click', () => {
+      closeAllPickers();
+      extraToggle.setAttribute('aria-expanded', String(extraToggle.getAttribute('aria-expanded') !== 'true'));
+    });
     function renderActiveFilters() {
-      const hasActiveFilters = Boolean(state.query || state.type || state.year || state.sort !== 'date_desc');
-      byId('kb-reset').hidden = !hasActiveFilters;
+      const count = Number(Boolean(state.year));
+      const badge = byId('kb-extra-count');
+      badge.hidden = count === 0;
+      badge.textContent = String(count);
+      extraToggle.setAttribute('aria-label', count ? 'Фильтры, выбрано: ' + count : 'Фильтры');
+      byId('kb-reset-options').hidden = !hasMaterialOptions();
       byId('kb-search-clear').hidden = !state.query;
+    }
+
+    function hasMaterialOptions() {
+      return Boolean(state.year || state.sort !== 'date_desc');
     }
 
     function updateUrl() {
       if (!window.history || !window.history.replaceState || location.protocol === 'file:') return;
-      const params = new URLSearchParams();
+      const url = new URL(location.href);
       Object.entries(state).forEach(([key, value]) => {
-        if (value && key !== 'visibleYears' && !(key === 'sort' && value === 'date_desc')) params.set(key, value);
+        if (key === 'visibleYears') return;
+        if (!value || (key === 'sort' && value === 'date_desc')) url.searchParams.delete(key);
+        else url.searchParams.set(key, value);
       });
-      history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params.toString() : ''));
+      history.replaceState(null, '', url);
     }
 
     function getResultsTitle() {
       if (state.query) return 'Результаты поиска';
-      if (state.type && state.year) return shortTypeLabel(state.type) + ' за ' + state.year + ' год';
-      if (state.type) return shortTypeLabel(state.type);
+      if (state.type && state.year) return state.type + ' за ' + state.year + ' год';
+      if (state.type) return state.type;
       if (state.year) return 'Материалы за ' + state.year + ' год';
       return 'Все материалы';
     }
 
     function renderEmptyState() {
       const hasSearch = Boolean(normalizeSearch(state.query));
-      const hasOtherFilters = Boolean(state.type || state.year || state.sort !== 'date_desc');
+      const hasOtherFilters = Boolean(state.type || hasMaterialOptions());
       const title = state.query
         ? 'По запросу «' + escapeHtml(state.query) + '» ничего не найдено'
         : 'Материалы не найдены';
       const text = hasSearch
         ? hasOtherFilters
-          ? 'Измените запрос или сбросьте выбранные фильтры.'
+          ? 'Измените запрос или параметры поиска.'
           : 'Попробуйте изменить запрос или использовать другие слова.'
         : hasOtherFilters
-          ? 'Измените выбранные фильтры или сбросьте их.'
+          ? 'Измените выбранные параметры.'
           : 'В каталоге пока нет опубликованных материалов.';
       const clearSearch = state.query
         ? '<button type="button" data-kb-clear-search>Очистить поиск</button>'
         : '';
-      const reset = hasOtherFilters
-        ? '<button type="button" data-kb-reset-empty>Сбросить фильтры</button>'
-        : '';
       return '<div class="kb-empty"><div class="kb-empty__inner"><strong>' + title + '</strong>' +
         '<span>' + text + '</span>' +
-        (clearSearch || reset ? '<div class="kb-empty__actions">' + clearSearch + reset + '</div>' : '') +
+        (clearSearch ? '<div class="kb-empty__actions">' + clearSearch + '</div>' : '') +
       '</div></div>';
     }
 
@@ -1654,11 +1889,11 @@
       renderActiveFilters();
     }
 
-    function resetFilters() {
-      Object.assign(state, { query: '', type: '', year: '', sort: 'date_desc', visibleYears: KB_YEAR_BATCH_SIZE });
-      fillTypeFilter();
+    function resetMaterialOptions() {
+      state.year = '';
+      state.sort = 'date_desc';
       setControlsFromState();
-      applyFilters({ revealResults: true });
+      applyFilters();
     }
 
     function clearSearch() {
@@ -1748,13 +1983,13 @@
       return paragraphs.map(text => '<p>' + escapeHtml(text) + '</p>').join('');
     }
 
-    function openModal(documentId) {
+    function openModal(documentId, trigger) {
       const item = findDocumentById(documentId);
       if (!item) return;
       const modal = byId('kb-modal');
       const modalContent = modal.querySelector('.kb-modal__content');
       const wasOpen = modal.classList.contains('is-active');
-      if (!wasOpen) lastFocusedElement = document.activeElement;
+      if (!wasOpen) lastFocusedElement = trigger || document.activeElement;
       if (modalCloseTimer) {
         clearTimeout(modalCloseTimer);
         modalCloseTimer = null;
@@ -1784,7 +2019,7 @@
       modal.hidden = false;
       modal.setAttribute('aria-hidden', 'false');
       setModalBackgroundInert(true);
-      document.body.classList.add('kb-modal-lock');
+      document.documentElement.classList.add('site-dialog-open');
       if (!wasOpen) {
         void modal.offsetWidth;
         modal.classList.add('is-active');
@@ -1793,7 +2028,7 @@
     }
 
     function setModalBackgroundInert(isInert) {
-      [byId('kb-site'), byId('kb-back-top')].forEach(element => {
+      [byId('kb-site'), document.querySelector('.site-back-top')].forEach(element => {
         if (!element) return;
         element.toggleAttribute('inert', isInert);
         if (isInert) element.setAttribute('aria-hidden', 'true');
@@ -1813,7 +2048,7 @@
       if (!modal || modal.hidden) return;
       modal.classList.remove('is-active');
       modal.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('kb-modal-lock');
+      document.documentElement.classList.remove('site-dialog-open');
       setModalBackgroundInert(false);
       if (lastFocusedElement && document.contains(lastFocusedElement) && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus({ preventScroll: true });
@@ -1833,15 +2068,6 @@
       document.addEventListener('keydown', () => {
         filter.classList.remove('is-pointer-input');
       });
-    }
-
-    function initializeBackTop() {
-      const button = byId('kb-back-top');
-      if (!button) return;
-      const toggle = () => button.classList.toggle('is-visible', window.scrollY > 480);
-      button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-      window.addEventListener('scroll', toggle, { passive: true });
-      toggle();
     }
 
     function prefersReducedMotion() {
@@ -1871,39 +2097,10 @@
       }, 240);
     }
 
-    function initializeStickyFilterState() {
-      const panel = document.querySelector('.kb-filter-panel');
-      const header = document.querySelector('.edu2-chrome-header');
-      if (!panel) return;
-      let frame = 0;
-
-      const update = () => {
-        frame = 0;
-        if (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) {
-          panel.classList.remove('is-stuck');
-          panel.style.removeProperty('--kb-filter-sticky-top');
-          return;
-        }
-        const stickyTop = header ? Math.round(header.getBoundingClientRect().height) : 0;
-        panel.style.setProperty('--kb-filter-sticky-top', stickyTop + 'px');
-        panel.classList.toggle('is-stuck', panel.getBoundingClientRect().top <= stickyTop + 21 && window.scrollY > 0);
-      };
-
-      const requestUpdate = () => {
-        if (!frame) frame = window.requestAnimationFrame(update);
-      };
-
-      window.addEventListener('scroll', requestUpdate, { passive: true });
-      window.addEventListener('resize', requestUpdate, { passive: true });
-      update();
-    }
-
     applyRussianTypography(byId('kb-site').querySelector('main'));
     applyRussianTypography(byId('kb-modal'));
     loadStateFromUrl();
     initializeTypeFilterInputModality();
-    initializeBackTop();
-    initializeStickyFilterState();
     initializePickers();
     loadKnowledgeBaseData();
 
@@ -1933,7 +2130,11 @@
     });
 
 
-    byId('kb-reset').addEventListener('click', resetFilters);
+    byId('kb-reset-options').addEventListener('click', () => {
+      resetMaterialOptions();
+      const focusTarget = wideCatalog.matches ? byId('kb-year-trigger') : extraToggle;
+      focusTarget.focus({ preventScroll: true });
+    });
     byId('kb-search-clear').addEventListener('click', clearSearch);
     byId('kb-load-more').addEventListener('click', () => {
       state.visibleYears += KB_YEAR_BATCH_SIZE;
@@ -1949,21 +2150,16 @@
 
       const detailsButton = event.target.closest('[data-kb-document-id]');
       if (detailsButton) {
-        openModal(detailsButton.dataset.kbDocumentId);
+        openModal(detailsButton.dataset.kbDocumentId, detailsButton);
         return;
       }
       const documentCard = event.target.closest('[data-kb-card-id]');
       if (documentCard && !event.target.closest('a,button')) {
-        openModal(documentCard.dataset.kbCardId);
+        openModal(documentCard.dataset.kbCardId, documentCard.querySelector('.kb-details-button'));
         return;
       }
       if (event.target.closest('[data-kb-clear-search]')) {
         clearSearch();
-        return;
-      }
-      if (event.target.closest('[data-kb-reset-empty]')) {
-        resetFilters();
-        byId('kb-search').focus({ preventScroll: true });
         return;
       }
       if (event.target.closest('[data-kb-retry]')) {
